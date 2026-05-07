@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geleceğin Işıkları</title>
+
+  <style>
+    :root {
+      --deep: #063e52;
+      --blue: #0e8fb5;
+      --green: #21c56b;
+      --card: rgba(255, 255, 255, 0.92);
+      --line: rgba(34, 197, 148, 0.24);
+      --shadow: 0 18px 45px rgba(6, 62, 82, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--deep);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 84% 86%, rgba(38, 221, 158, 0.25), transparent 34%),
+        radial-gradient(circle at 12% 18%, rgba(13, 143, 181, 0.12), transparent 32%),
+        linear-gradient(135deg, #f9fffd, #eafff8);
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 32px));
+      min-height: calc(100vh - 44px);
+      margin: 22px auto;
+      padding: 34px 24px 28px;
+      border: 3px solid rgba(86, 211, 190, 0.35);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 0 0 3px rgba(6, 62, 82, 0.08), var(--shadow);
+    }
+
+    .toolbar {
+      max-width: 1080px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .toolbar h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar p {
+      max-width: 850px;
+      margin: 10px auto 0;
+      color: #5f7480;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .admin-link-row {
+      display: flex;
+      justify-content: center;
+      margin: 30px auto 0;
+    }
+
+    .items-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 1080px;
+      margin: 0 auto;
+      gap: 18px;
+    }
+
+    .item-card {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: 0 14px 32px rgba(6, 62, 82, 0.1);
+    }
+
+    .item-image {
+      width: 100%;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, rgba(33, 197, 107, 0.12), rgba(14, 143, 181, 0.18));
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .placeholder-icon {
+      font-size: 4rem;
+    }
+
+    .item-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 24px 20px 20px;
+    }
+
+    .item-text {
+      min-height: 112px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+      padding-top: 10px;
+      text-align: left;
+    }
+
+    .item-content h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .item-description {
+      margin: 0;
+      color: #5f7480;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .item-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 9px;
+      margin: 0 0 14px;
+    }
+
+    .meta-box {
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      padding: 10px;
+      background: rgba(217, 255, 243, 0.65);
+      text-align: center;
+    }
+
+    .meta-box span {
+      display: block;
+      color: #5f7480;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .meta-box strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 1.08rem;
+      line-height: 1.15;
+    }
+
+    .mini-progress {
+      width: 100%;
+      height: 12px;
+      overflow: hidden;
+      margin: auto 0 16px;
+      border-radius: 999px;
+      background: rgba(6, 62, 82, 0.08);
+    }
+
+    .mini-progress div {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .admin-link {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .primary-btn,
+    .admin-link {
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow: 0 12px 24px rgba(14, 143, 181, 0.22);
+    }
+
+    .secondary-btn {
+      border: 2px solid rgba(6, 62, 82, 0.12);
+      color: var(--deep);
+      background: white;
+    }
+
+    .admin-panel {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .admin-panel h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+    }
+
+    .admin-panel p,
+    .small-note {
+      margin: 6px 0 0;
+      color: #5f7480;
+      font-weight: 650;
+    }
+
+    .admin-tools {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 920px) {
+      .item-card {
+        width: min(100%, 420px);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell {
+        width: min(100% - 18px, 1180px);
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .item-card {
+        width: 100%;
+      }
+
+      .item-meta,
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .item-text {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="toolbar">
+      <h1>Geleceğin Işıkları</h1>
+      <p>“Hayattaki en büyük yatırım, gençliğe yapılan yatırımdır.”</p>
+
+    </header>
+
+    <main id="itemsGrid" class="items-grid"></main>
+
+    <div id="adminLinkRow" class="admin-link-row hidden">
+      <a class="admin-link" href="?admin=true">Open Admin Control</a>
+    </div>
+
+    <section id="adminPanel" class="admin-panel hidden">
+      <h2>Admin Control</h2>
+      <p>Use the buttons on each card to update donation counts.</p>
+
+      <div class="admin-tools">
+        <button id="resetButton" class="secondary-btn" type="button">Reset Counts</button>
+        <a class="admin-link" href="./">Open Presentation View</a>
+      </div>
+
+      <p class="small-note">
+        Presentation tab: index.html. Admin tab: index.html?admin=true.
+        Updates should appear in the other tab automatically without reload.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const sampleItems = [
+      {
+        id: "item-1",
+        name: "Yeni Mezunların İstihdamı",
+        description: "1 Bay 1 Bayan mezunumuzun istihdamı",
+        price: 45000,
+        needed: 2,
+        completed: 0,
+        image: "1.png" // Resim
+      },
+      {
+        id: "item-2",
+        name: "Birim Mesulü",
+        description: "4 Bay 4 Bayan Birim Mesulü",
+        price: 24400,
+        needed: 8,
+        completed: 0,
+        image: "2.png" // Resim
+      },
+      {
+        id: "item-3",
+        name: "Bölge Talebe Mesulü",
+        description: "1 Bay 1 Bayan Bölge Talebe Mesulü",
+        price: 24400,
+        needed: 2,
+        completed: 0,
+        image: "3.png" // Resim
+      },
+      {
+        id: "item-4",
+        name: "Koordinatör ve Ev Mesulleri Kampı",
+        description: "1 Bay 1 Bayan kamp bütçesi",
+        price: 15000,
+        needed: 2,
+        completed: 0,
+        image: "4.png" // Resim
+      },
+      {
+        id: "item-5",
+        name: "Ev Cemaat Bursları",
+        description: "12 Bay 12 Bayan Ev Cemaat bursları",
+        price: 7200,
+        needed: 24,
+        completed: 0,
+        image: "5.png" // Resim
+      }
+    ];
+
+    const STORAGE_KEY = "donation-items-v8";
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAdminPage = urlParams.get("admin") === "true" || urlParams.get("admin") === "1";
+
+    let items = [];
+    let channel = null;
+
+    if ("BroadcastChannel" in window) {
+      channel = new BroadcastChannel("donation-live-updates");
+    }
+
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    const elements = {
+      itemsGrid: document.getElementById("itemsGrid"),
+      adminPanel: document.getElementById("adminPanel"),
+      adminLinkRow: document.getElementById("adminLinkRow"),
+      resetButton: document.getElementById("resetButton")
+    };
+
+    function cloneItems(data) {
+      return JSON.parse(JSON.stringify(data));
+    }
+
+    function loadLocalItems() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (!saved) {
+        const freshItems = cloneItems(sampleItems);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(freshItems));
+        return freshItems;
+      }
+
+      try {
+        return JSON.parse(saved);
+      } catch {
+        const freshItems = cloneItems(sampleItems);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(freshItems));
+        return freshItems;
+      }
+    }
+
+    function saveLocalItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+      if (channel) {
+        channel.postMessage({ type: "items-updated", items });
+      }
+    }
+
+    function renderItems() {
+      elements.itemsGrid.innerHTML = "";
+
+      items.forEach((item) => {
+        const completed = Number(item.completed) || 0;
+        const needed = Number(item.needed) || 0;
+        const remaining = Math.max(needed - completed, 0);
+        const percent = needed === 0 ? 100 : Math.round((completed / needed) * 100);
+
+        const card = document.createElement("article");
+        card.className = "item-card";
+
+        card.innerHTML = `
+          <div class="item-image">
+            ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />` : `<div class="placeholder-icon">🎁</div>`}
+          </div>
+
+          <div class="item-content">
+            <div class="item-text">
+              <h2>${escapeHtml(item.name)}</h2>
+              <p class="item-description">${escapeHtml(item.description || "")}</p>
+            </div>
+
+            <div class="item-meta">
+              <div class="meta-box">
+                <span>Price</span>
+                <strong>${money.format(Number(item.price) || 0)}</strong>
+              </div>
+
+              <div class="meta-box">
+                <span>Needed</span>
+                <strong>${remaining}</strong>
+              </div>
+
+              <div class="meta-box">
+                <span>Done</span>
+                <strong>${completed}</strong>
+              </div>
+            </div>
+
+            <div class="mini-progress" aria-label="${percent}% completed">
+              <div style="width:${Math.min(percent, 100)}%"></div>
+            </div>
+
+            ${isAdminPage ? `
+              <div class="card-actions">
+                <button class="secondary-btn" data-action="minus" data-id="${escapeHtml(item.id)}">-1</button>
+                <button class="primary-btn" data-action="plus" data-id="${escapeHtml(item.id)}">Mark Donated</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+
+        elements.itemsGrid.appendChild(card);
+      });
+
+      if (isAdminPage) {
+        document.querySelectorAll("[data-action]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const id = button.dataset.id;
+            const action = button.dataset.action;
+            const item = items.find((entry) => entry.id === id);
+
+            if (!item) return;
+
+            const completed = Number(item.completed) || 0;
+            const needed = Number(item.needed) || 0;
+            const nextCompleted = action === "plus"
+              ? Math.min(completed + 1, needed)
+              : Math.max(completed - 1, 0);
+
+            items = items.map((entry) =>
+              entry.id === id ? { ...entry, completed: nextCompleted } : entry
+            );
+
+            saveLocalItems();
+            renderItems();
+          });
+        });
+      }
+    }
+
+    function setupPageMode() {
+      elements.adminPanel.classList.toggle("hidden", !isAdminPage);
+      elements.adminLinkRow.classList.toggle("hidden", isAdminPage);
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        items = JSON.parse(event.newValue);
+        renderItems();
+      }
+    });
+
+    if (channel) {
+      channel.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "items-updated") {
+          items = event.data.items;
+          renderItems();
+        }
+      });
+    }
+
+    elements.resetButton.addEventListener("click", () => {
+      if (!isAdminPage) return;
+
+      items = items.map((item) => ({
+        ...item,
+        completed: 0
+      }));
+
+      saveLocalItems();
+      renderItems();
+    });
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    setupPageMode();
+    items = loadLocalItems();
+    renderItems();
+  </script>
+</body>
+</html>
